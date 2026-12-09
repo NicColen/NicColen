@@ -2,7 +2,7 @@
 
 **Data science · Machine learning engineering · Computer vision**
 
-I studied applied mathematics at the University of Liverpool. I now build software for environmental testing teams and work on computer vision for species identification. My work starts with how people record observations in the field and follows those records through to model evaluation.
+I studied applied mathematics for my undergrad. I am building software for environmental testing teams and work on computer vision for species identification. My work starts with how people record observations in the field and follows those records through to model evaluation.
 
 [Explore LADA](https://github.com/NicColen/LADA-Showcase) · [Watch the 2:24 tour](https://niccolen.github.io/LADA-Showcase/) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Python code](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
 
