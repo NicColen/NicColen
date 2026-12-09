@@ -1,27 +1,55 @@
 # Ni Cao
 
-I studied applied mathematics at the University of Liverpool. Today I build software for environmental testing teams and work on computer vision for species identification.
+**Data science · Machine learning engineering · Computer vision**
 
-**When a model identifies a bird correctly, did it recognise the species, a familiar individual or the shoreline in the background?**
+I studied applied mathematics at the University of Liverpool. I now build software for environmental testing teams and work on computer vision for species identification. My work starts with how people record observations in the field and follows those records through to model evaluation.
 
-## [LADA](https://github.com/NicColen/LADA-Showcase) · From field observations to ML datasets
+[Explore LADA](https://github.com/NicColen/LADA-Showcase) · [Watch the 2:24 tour](https://niccolen.github.io/LADA-Showcase/) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Python code](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
 
-[Watch the tour · 2:24](https://niccolen.github.io/LADA-Showcase/) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Read the Python code](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py)
+## LADA · Environmental data and ML evaluation
 
-LADA connects field collection, laboratory review and wildlife image annotation in Django and PostgreSQL. In the [annotation replay](https://niccolen.github.io/LADA-Showcase/#view-a), two views of a flock produce **five boxes around three birds**. Counting the boxes would overstate the number of birds. Splitting the photos at random could put the same bird in both training and testing.
+A field observer counts three sandpipers. [One photograph shows two birds and another shows all three](https://niccolen.github.io/LADA-Showcase/#view-a). That gives us **five bounding boxes, three birds and one encounter**. A random split could put the same bird in both training and testing.
 
-[![In the split audit, photos A and B share an encounter, and B and C show the same bird. A is already in the test set.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/assets/split-audit.png)](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)
+LADA connects field collection, laboratory review and image annotation in **Django and PostgreSQL**. The [public showcase](https://github.com/NicColen/LADA-Showcase) uses synthetic records. The application and operational data stay private.
 
-In the [interactive audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html), switch on **Only the system has verified C**. The audit puts the group on hold. Photo A is already reserved for testing, and C still needs human review. The [Python example](https://github.com/NicColen/LADA-Showcase/tree/main/example) uses a graph traversal to find connected photos. Its [tests](https://github.com/NicColen/LADA-Showcase/blob/main/example/test_audit.py) check the decisions and verify a probability calculation by enumeration. The public examples use synthetic data.
+[![The interactive split audit links A and B through a shared encounter and B and C through the same bird. A is already reserved for testing.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/assets/split-audit.png)](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)
+
+**Try changing one fact.** In the [five-photo audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html), turn on **Only the system has verified C**. The whole group goes on hold. A must stay in the test set, C can only be used for training, and B connects them.
+
+<details>
+<summary><strong>Reproduce the decision in Python</strong> · 23 tests, standard library only</summary>
+
+With Python 3.10 or newer, run the following commands.
+
+```sh
+git clone https://github.com/NicColen/LADA-Showcase.git
+cd LADA-Showcase
+python example/encounters.py --machine --json
+python example/encounters.py --machine --unlink --json
+python -m unittest discover -s example -v
+```
+
+The first audit returns `HOLD` for A, B and C. The second models a different survey where B and C have no confirmed identity link. A and B stay in test, and C goes to training.
+
+The audit uses graph traversal to group linked photos. Under [independent 70/15/15 allocation](https://github.com/NicColen/LADA-Showcase/blob/main/example/README.md#a-baseline-for-comparison), three related photos have a **65.025%** chance of landing in more than one partition. The [tests](https://github.com/NicColen/LADA-Showcase/blob/main/example/test_audit.py) verify this theoretical baseline by enumeration.
+
+</details>
+
+### Engineering decisions
+
+- [Dataset releases](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#dataset-releases) — How do duplicate images, earlier test assignments and human review affect which crops enter a training set?
+- [Versioned approvals](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#versioned-approval) — What happens when an analyst revises results after a reviewer has commented?
+- [Scheduling](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#booking-changes) — How can two individually valid edits create a double booking?
 
 ## Species classification · In progress
 
-I’m working on a PyTorch pipeline for species images, starting with a frozen image encoder and then fine-tuning it. I want to compare performance on new encounters at familiar locations with performance at [entirely new survey sites](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#evaluation-limits).
+I’m building a **PyTorch** pipeline for species images. I train a classification head on features from a frozen encoder, then fine-tune the encoder. I plan to compare performance on new encounters at familiar sites with performance at [entirely new survey sites](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#evaluation-limits). I want to understand how much the classifier relies on background cues when identifying a bird.
 
-## Earlier work
+## Research and applied work
 
-- **Mathematical imaging** · At Liverpool’s Centre for Mathematical Imaging Techniques, I worked on a centre-of-mass update for modelling how crystal grains change shape.
-- **Quantitative research** · At Huatai Securities, I compared regularised regression and neural networks on minute-by-minute index futures data.
-- **Applied statistics** · At SynLife, I used ANOVA to compare consumer groups and analysed survey responses to inform product and pricing decisions.
+- **Neural networks · Shanghai Jiao Tong University** — I explored whether multiplicative interactions could help a network recognise shapes when texture cues were absent.
+- **Mathematical imaging · University of Liverpool** — At the Centre for Mathematical Imaging Techniques, I worked on a centre-of-mass update for geometric models of crystal grain growth.
+- **Applied statistics · SynLife** — I led four interns on a consumer survey and used ANOVA to compare groups. The analysis informed product and pricing decisions for biodegradable materials.
+- **Quantitative research · Huatai Securities** — I compared regularised regression and neural networks on minute-by-minute index futures data.
 
-[Connect on LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
+I’d like to hear from people working on field imagery, evaluation design or tools for expert review. [Connect with me on LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/).
