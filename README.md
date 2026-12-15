@@ -4,13 +4,23 @@
 
 I studied applied mathematics for my undergrad. I am currently building software for environmental testing teams and working on computer vision for species identification. My work starts with how people record observations in the field and follows those records through to model evaluation.
 
-[Explore LADA](https://github.com/NicColen/LADA-Showcase) · [Watch the 2:24 tour](https://niccolen.github.io/LADA-Showcase/) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Python code](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
+[Explore LADA](https://github.com/NicColen/LADA-Showcase) · [▶ North Inlet overview · 2:24](https://niccolen.github.io/LADA-Showcase/) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Python code](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
 
-## LADA · Environmental data and ML evaluation
+## LADA · Environmental workflows and ML data integrity
+
+LADA helps environmental teams price a survey, schedule field and lab work, and prepare wildlife images for machine learning. I build these tools with **Django and PostgreSQL**.
+
+| Explore a case study | Watch the tour |
+| --- | --- |
+| **[ML dataset integrity](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/ml-data-integrity.md)**<br>Can a new photo of a bird in the test set slip into training? | **[▶ Dataset integrity · 6:41](https://niccolen.github.io/LADA-Showcase/ml/)**<br><br>**[▶ Species workflow · 6:16](https://niccolen.github.io/LADA-Showcase/ml/workflow/)** |
+| **[Reliable laboratory workflows](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/laboratory-workflows.md)**<br>Can one sampler leave early without delaying the lab work? | **[▶ Scheduling · 6:31](https://niccolen.github.io/LADA-Showcase/scheduling/)** |
+| **[Quotation and approval automation](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/quotation-approvals.md)**<br>Does the client PDF match the USD 3,080 quote the manager approved? | **[▶ Quotation · 4:58](https://niccolen.github.io/LADA-Showcase/quotation/)** |
+
+The [public showcase](https://github.com/NicColen/LADA-Showcase) uses fictional records. The two ML tours use AI-generated bird images. The application and operational data stay private.
+
+### Try the split audit
 
 A field observer counts three sandpipers. [One photograph shows two birds and another shows all three](https://niccolen.github.io/LADA-Showcase/#view-a). That gives us **five bounding boxes, three birds and one encounter**. A random split could put the same bird in both training and testing.
-
-LADA connects field collection, laboratory review and image annotation in **Django and PostgreSQL**. The [public showcase](https://github.com/NicColen/LADA-Showcase) uses synthetic records. The application and operational data stay private.
 
 [![The interactive split audit links A and B through a shared encounter and B and C through the same bird. A is already reserved for testing.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/assets/split-audit.png)](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)
 
