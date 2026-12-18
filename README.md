@@ -6,9 +6,9 @@ I studied applied mathematics for my undergrad. I am currently building software
 
 ## LADA · Environmental workflows and ML data integrity
 
-### [▶ New LADA film · North Inlet Survey (3:16)](https://niccolen.github.io/LADA-Showcase/)
+### [▶ New film · LADA in action (3:16)](https://niccolen.github.io/LADA-Showcase/)
 
-[![Watch the LADA film. Three Common Sandpipers stand at the water’s edge at North Inlet.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/film/poster.jpg)](https://niccolen.github.io/LADA-Showcase/)
+[![Play LADA in action. One survey. Many hands. An illustrated sandpiper stands in a tracking frame.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/film/intro.svg)](https://niccolen.github.io/LADA-Showcase/)
 
 I build LADA with **Django and PostgreSQL**. In the film, a coastal survey team turns wildlife photos into a reviewed dataset, schedules a return visit and prepares a client quotation.
 
