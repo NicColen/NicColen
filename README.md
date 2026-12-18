@@ -6,7 +6,7 @@ I studied applied mathematics for my undergrad. I am currently building software
 
 ## LADA · Environmental workflows and ML data integrity
 
-### [▶ Watch North Inlet Survey · LADA in 3:16](https://niccolen.github.io/LADA-Showcase/)
+### [▶ New LADA film · North Inlet Survey (3:16)](https://niccolen.github.io/LADA-Showcase/)
 
 [![Watch the LADA film. Three Common Sandpipers stand at the water’s edge at North Inlet.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/film/poster.jpg)](https://niccolen.github.io/LADA-Showcase/)
 
