@@ -1,8 +1,10 @@
 # Ni Cao
 
-**Data science · Machine learning engineering · Computer vision**
+**Applied mathematics · Computer vision · ML engineering**
 
-I studied applied mathematics for my undergrad. I am currently building software for environmental testing teams and working on computer vision for species identification. My work starts with how people record observations in the field and follows those records through to model evaluation.
+I build software for environmental laboratories and study how vision models generalize across field surveys. I use **RT-DETR** for bird localization and **BioCLIP 2** for species recognition. My research on **SwiGLU** and rule induction asks whether multiplicative gates help networks use context.
+
+[Species recognition](https://github.com/NicColen/LAIC-ai) · [Prune and Logical AI](#prune-and-logical-ai) · [Applied research](#applied-research) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
 
 ## LADA · Environmental workflows and ML data integrity
 
@@ -10,30 +12,36 @@ I studied applied mathematics for my undergrad. I am currently building software
 
 [![Play LADA in action. One survey. Many hands. An illustrated sandpiper stands in a tracking frame.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/film/intro.svg)](https://niccolen.github.io/LADA-Showcase/)
 
-I build LADA with **Django and PostgreSQL**. In the film, a coastal survey team turns wildlife photos into a reviewed dataset, schedules a return visit and prepares a client quotation.
+I built LADA in **Django and PostgreSQL** to connect field observations, laboratory assignments and client quotations. In the film, two photographs of three sandpipers produce **five bounding boxes and one encounter**. Splitting by image could put the same bird in training and evaluation.
 
-[Explore LADA](https://github.com/NicColen/LADA-Showcase) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Python code](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
+[Explore LADA](https://github.com/NicColen/LADA-Showcase) · [Try the split audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html) · [Inspect the Python implementation](https://github.com/NicColen/LADA-Showcase/blob/main/example/encounters.py)
 
 ### Detailed tours
 
 | Explore a case study | Watch the tour |
 | --- | --- |
-| **[ML dataset integrity](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/ml-data-integrity.md)**<br>Can a new photo of a bird in the test set slip into training? | **[▶ Dataset integrity · 6:41](https://niccolen.github.io/LADA-Showcase/ml/)**<br><br>**[▶ Species workflow · 6:16](https://niccolen.github.io/LADA-Showcase/ml/workflow/)** |
-| **[Reliable laboratory workflows](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/laboratory-workflows.md)**<br>Can one sampler leave early without delaying the lab work? | **[▶ Scheduling · 6:31](https://niccolen.github.io/LADA-Showcase/scheduling/)** |
-| **[Quotation and approval automation](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/quotation-approvals.md)**<br>Does the client PDF match the USD 3,080 quote the manager approved? | **[▶ Quotation · 5:00](https://niccolen.github.io/LADA-Showcase/quotation/)** |
+| **[ML dataset integrity](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/ml-data-integrity.md)**<br>Group related images across releases and flag conflicts with prior test assignments. | **[▶ Dataset integrity · 6:41](https://niccolen.github.io/LADA-Showcase/ml/)**<br><br>**[▶ Species workflow · 6:16](https://niccolen.github.io/LADA-Showcase/ml/workflow/)** |
+| **[Reliable laboratory workflows](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/laboratory-workflows.md)**<br>Validate staff availability against subgroup bookings and commit schedule changes atomically. | **[▶ Scheduling · 6:31](https://niccolen.github.io/LADA-Showcase/scheduling/)** |
+| **[Quotation and approval automation](https://github.com/NicColen/LADA-Showcase/blob/main/docs/routes/quotation-approvals.md)**<br>Bind approval to a priced revision and archive the issued PDF. | **[▶ Quotation · 5:00](https://niccolen.github.io/LADA-Showcase/quotation/)** |
 
 The [public showcase](https://github.com/NicColen/LADA-Showcase) uses fictional records. The bird images are AI-generated. The introductory film uses simulated detection suggestions and confidence scores. The application and operational data stay private.
 
-### Try the split audit
+## Species recognition · [LAIC-ai](https://github.com/NicColen/LAIC-ai)
 
-A field observer counts three sandpipers. [One photograph shows two birds and another shows all three](https://niccolen.github.io/LADA-Showcase/LADA-Scenes.html#view-a). That gives us **five bounding boxes, three birds and one encounter**. A random split could put the same bird in both training and testing.
+I used **RT-DETR** fine-tuned on regional imagery to localize birds, then trained a species classification head on local annotations using features from **BioCLIP 2**. A missed bird and a misclassified crop require different fixes. My evaluation design compares predictions from reviewed boxes with predictions from detector proposals on the same held-out encounters.
+
+The frozen-encoder baseline pairs **BioCLIP 2 ViT-L/14** with a nearest-centroid classifier or a regularized linear probe. Repeated views of one flock can dominate a small training set. The planned comparison gives equal weight to individual crops in one condition and balances contributions by species and encounter in the other.
+
+### How I define a held-out example
+
+LADA links images by encounter, confirmed identity and duplicate evidence. A connected component stays in one partition across dataset versions. A separate [site holdout](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#evaluation-limits) would test whether the model generalizes to new locations.
+
+<details>
+<summary><strong>Reproduce the decision in Python</strong> · 23 tests, standard library only</summary>
 
 [![The interactive split audit links A and B through a shared encounter and B and C through the same bird. A is already reserved for testing.](https://raw.githubusercontent.com/NicColen/LADA-Showcase/main/assets/split-audit.png)](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html)
 
 **Try changing one fact.** In the [five-photo audit](https://niccolen.github.io/LADA-Showcase/LADA-Demo.html), turn on **Only the system has verified C**. The whole group goes on hold. A must stay in the test set, C can only be used for training, and B connects them.
-
-<details>
-<summary><strong>Reproduce the decision in Python</strong> · 23 tests, standard library only</summary>
 
 With Python 3.10 or newer, run the following commands.
 
@@ -51,21 +59,33 @@ The audit uses graph traversal to group linked photos. Under [independent 70/15/
 
 </details>
 
-### Engineering decisions
+## Prune and Logical AI
 
-- [Dataset releases](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#dataset-releases) — How do duplicate images, earlier test assignments and human review affect which crops enter a training set?
-- [Versioned approvals](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#versioned-approval) — What happens when an analyst revises results after a reviewer has commented?
-- [Scheduling](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#booking-changes) — How can two individually valid edits create a double booking?
+**Sparse visual representations · Shanghai Jiao Tong University.** I investigated how multiplicative gates affect shape recognition when texture cues are absent. In **Prune**, a two-stream PyTorch CNN can multiply corresponding activations at selected layers. Each unit learns a mixture of zero, identity and `tanh`, with a sparsity penalty that favors simpler responses.
 
-## Species classification · In progress
+I then proposed a stronger sparsity penalty for a **SwiGLU feed-forward block**, where one projection gates another through elementwise multiplication. The study paired the block with positional encoding and compared shape recognition accuracy against baseline SwiGLU over training iterations.
 
-I’m building a **PyTorch** pipeline for species images. I train a classification head on features from a frozen encoder, then fine-tune the encoder. I plan to compare performance on new encounters at familiar sites with performance at [entirely new survey sites](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#evaluation-limits). I want to understand how much the classifier relies on background cues when identifying a bird.
+**Logical AI · Few-shot rule induction.** Given a few labeled examples, can a network infer a rule involving a pair of features that never defined a training rule? A parameter-matched PyTorch experiment crosses two ways of retrieving context (uniform pooling or multi-head cross-attention) with two ways of applying it (addition or elementwise gating).
 
-## Research and applied work
+<details>
+<summary><strong>Experimental design and reference results</strong> · 150 Boolean functions</summary>
 
-- **Neural networks · Shanghai Jiao Tong University** — I explored whether multiplicative interactions could help a network recognise shapes when texture cues were absent.
-- **Mathematical imaging · University of Liverpool** — At the Centre for Mathematical Imaging Techniques, I worked on a centre-of-mass update for geometric models of crystal grain growth.
-- **Applied statistics · SynLife** — I led four interns on a consumer survey and used ANOVA to compare groups. The analysis informed product and pricing decisions for biodegradable materials.
-- **Quantitative research · Huatai Securities** — I compared regularised regression and neural networks on minute-by-minute index futures data.
+The task draws AND, OR and XOR rules over six binary inputs with optional negation. Grouping by input pair gives 100 training, 20 validation and 30 test functions. Each query differs from every demonstration in its episode. A separate lookup control assigns random labels to keys that recur at query time.
+
+With 16 demonstrations and 16 queries per episode, averaging over all rules consistent with the demonstrations gave **99.23%** query accuracy across 512 test episodes. A Hamming nearest-neighbor classifier reached **79.86%**. These reference predictors establish how informative the demonstrations are. The neural comparison remains open.
+
+</details>
+
+## Applied research
+
+- **Mathematical imaging · University of Liverpool** — I developed a Lloyd-inspired centroid update for generalized balanced power diagrams to simulate the evolution of anisotropic crystal grains.
+- **Quantitative research · Huatai Securities** — I constructed centroid and deviation features from intraday market data and compared LASSO, gradient boosting, support vector machines and LSTMs for next-minute index futures return prediction.
+- **Applied statistics · SynLife** — I led four interns in a consumer study and used ANOVA to compare willingness to pay a premium for biodegradable products across demographic groups.
+
+## Systems engineering
+
+- **[Lab Desktop Integrity Checker](https://github.com/NicColen/lab-desktop-integrity-checker)** — An offline PowerShell tool for reviewing Windows event logs. It preserves EVTX evidence and limits session associations to contiguous records with matching account and logon identifiers.
+- **[LADA scheduling](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#booking-changes)** — A single transaction validates a batch of staff moves. A request ID and payload digest make retries idempotent.
+- **[Versioned approvals](https://github.com/NicColen/LADA-Showcase/blob/main/docs/engineering.md#versioned-approval)** — A reviewer approves specific quotation inputs. The issued edition preserves the PDF bytes that the user previewed.
 
 I’d like to hear from people working on field imagery, evaluation design or tools for expert review. [Connect with me on LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/).
