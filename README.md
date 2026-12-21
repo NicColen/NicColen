@@ -2,7 +2,7 @@
 
 **Applied mathematics · Computer vision · ML engineering**
 
-I build software for environmental laboratories and study how models generalize from limited data. Can a bird classifier trained on photographs from one survey site recognize the same species at another?
+I studied applied mathematics and now build software for environmental testing teams. In my work on species identification, I design tools for recording field observations and use those records to train and evaluate computer vision models. I’m especially interested in few-shot learning and how well models generalize to new survey sites.
 
 [Species recognition](https://github.com/NicColen/LAIC-ai) · [Prune and Logical AI](#prune-and-logical-ai) · [Applied research](#applied-research) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
 
