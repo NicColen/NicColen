@@ -2,7 +2,7 @@
 
 **Applied mathematics · Computer vision · ML engineering**
 
-I build software for environmental laboratories and study how vision models generalize across field surveys. I use **RT-DETR** for bird localization and **BioCLIP 2** for species recognition. My research on **SwiGLU** and rule induction asks whether multiplicative gates help networks use context.
+I build software for environmental laboratories and study how models generalize from limited data. Can a bird classifier trained on photographs from one survey site recognize the same species at another?
 
 [Species recognition](https://github.com/NicColen/LAIC-ai) · [Prune and Logical AI](#prune-and-logical-ai) · [Applied research](#applied-research) · [LinkedIn](https://www.linkedin.com/in/ni-cao-813b83227/)
 
