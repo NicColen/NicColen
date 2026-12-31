@@ -28,9 +28,22 @@ The [public showcase](https://github.com/NicColen/LADA-Showcase) uses fictional 
 
 ## Species recognition · [LAIC-ai](https://github.com/NicColen/LAIC-ai)
 
-I used **RT-DETR** fine-tuned on regional imagery to localize birds, then trained a species classification head on local annotations using features from **BioCLIP 2**. A missed bird and a misclassified crop require different fixes. My evaluation design compares predictions from reviewed boxes with predictions from detector proposals on the same held-out encounters.
+**[Public waterbird pilot](https://github.com/NicColen/LAIC-ai/blob/main/docs/waterbirds.md)** · I compared three classifiers on frozen **BioCLIP 2 ViT-L/14** features from 96 iNaturalist photographs of six species. For the centered prototype classifier (CL2N), mean top-1 macro recall rose from **84.33%** with one labeled observation per species to **95.83%** with five. The second observation per species accounted for 7.79 of the 11.50 percentage points gained. This single-source pilot leaves transfer to new survey sites untested.
 
-The frozen-encoder baseline pairs **BioCLIP 2 ViT-L/14** with a nearest-centroid classifier or a regularized linear probe. Repeated views of one flock can dominate a small training set. The planned comparison gives equal weight to individual crops in one condition and balances contributions by species and encounter in the other.
+<details>
+<summary><strong>Compare the learning curves</strong> · 48 fixed queries across 50 paired draws</summary>
+
+[![Macro recall at one, two, three and five observations per species for CL2N, cosine prototypes and logistic regression.](https://raw.githubusercontent.com/NicColen/LAIC-ai/main/examples/waterbirds.svg)](https://github.com/NicColen/LAIC-ai/blob/main/docs/waterbirds.md#results-on-public-photographs)
+
+I varied the labeled examples across 50 draws while keeping the same eight evaluation photos per species. Each observer account contributed just one photograph, so the pilot couldn’t compare repeat views.
+
+[Per-species results](https://github.com/NicColen/LAIC-ai/blob/main/docs/waterbirds.md#which-species-benefited) · [Aggregate data](https://github.com/NicColen/LAIC-ai/blob/main/benchmark/results.json)
+
+</details>
+
+**[Which bird photograph should we label next?](https://github.com/NicColen/LAIC-ai/blob/main/docs/next-encounter.md)** Adding one example per species took six labels. My proposed field study asks how to spend just one. For a plover, I’d compare another frame from the same burst with two fresh encounters, one equally clear and one distant but identifiable. I’d keep the evaluation birds, candidate species and zero-shot baseline fixed and report accuracy per bird and per survey.
+
+In a separate field project, I used **RT-DETR** fine-tuned on regional imagery to locate birds. I trained a species classification head on locally annotated crops using **BioCLIP 2** features.
 
 ### How I define a held-out example
 
